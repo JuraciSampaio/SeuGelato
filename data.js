@@ -484,6 +484,21 @@
       "source": "base"
     },
     {
+      "id": "doce-de-leite-caseiro",
+      "name": "Doce de leite - Leite Condensado",
+      "category": "Açúcares e doces",
+      "sugar": 45.0,
+      "carbs": 10.0,
+      "fat": 8.0,
+      "protein": 7.5,
+      "other": 1.7,
+      "pac": 55.0,
+      "pod": 46.6,
+      "profile": "misto",
+      "scope": "both",
+      "source": "base"
+    },
+    {
       "id": "elmlea-vegan",
       "name": "Elmlea vegan",
       "category": "Lácteos e alternativas",
@@ -583,7 +598,7 @@
       "protein": 0,
       "other": 99.5,
       "pac": 0,
-      "pod": 0,
+      "pod": 10,
       "profile": "nenhum",
       "scope": "both",
       "source": "base"
@@ -987,8 +1002,8 @@
       "fat": 0,
       "protein": 0,
       "other": 90,
-      "pac": 0,
-      "pod": 0,
+      "pac": 58,
+      "pod": 10,
       "profile": "nenhum",
       "scope": "both",
       "source": "base"
