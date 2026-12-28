@@ -1,5 +1,5 @@
 /* Seu Gelato — service worker: aplicativo offline depois da primeira visita. */
-const CACHE = 'seu-gelato-v4';
+const CACHE = 'seu-gelato-v5';
 const ASSETS = [
   './',
   './index.html',

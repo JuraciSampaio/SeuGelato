@@ -4,7 +4,7 @@ Aplicativo web (PWA) em português para formular, equilibrar e guardar receitas 
 
 ## Identidade
 
-**Seu Gelato** — calculadora de gelato & sorbet. A página principal usa a assinatura editorial **Fábrica de gelato e sorbet artesanal**. O ícone é um monograma **S+G entrelaçado**: o **S** em marfim fica à frente do **G** dourado, sobre fundo vinho com um aro discreto que lembra um prato de gelato. Os arquivos em `icons/` trazem o monograma nas versões 192, 512, maskable, Apple e SVG.
+**Seu Gelato** — calculadora de gelato & sorbet. A página principal usa a assinatura editorial **Fábrica de gelato e sorbet artesanal**. O ícone tem fundo creme, ilustração em traço de uma taça de gelato com cereja vermelha e a assinatura **Seu Gelato — Receitas & Segredos**. Os arquivos em `icons/` trazem a arte nas versões 192, 512, maskable, Apple e SVG. A versão maskable tem o fundo creme preenchido de ponta a ponta e a arte concentrada na zona segura, pronta para os recortes do Android.
 
 ## Qual linguagem foi usada — e por quê
 
@@ -114,14 +114,14 @@ gelato-studio/
 ├── app.js                  interface, estado, localStorage, backup, eventos
 ├── manifest.webmanifest    identidade e instalação do PWA
 ├── sw.js                   cache offline do app shell
-├── icons/                  ícones 192/512, maskable, Apple e SVG — monograma S+G
+├── icons/                  ícones 192/512, maskable, Apple e SVG — taça com cereja e assinatura
 └── README.md               este arquivo
 ```
 
 ## Qualidade e testes
 
 - `data.js`/`logic.js` não dependem do DOM e são testáveis em Node.
-- Todos os **16 modelos** estão dentro das metas do seu tipo e os cálculos de composição e energia estão conferidos numericamente. A validação reúne **110 verificações unitárias** (equilíbrio, nomes únicos, Pistache ajustado, ausência de referências antigas, açúcar invertido e arredondamento) e **66 verificações E2E desta revisão no Chrome**.
+- Todos os **16 modelos** estão dentro das metas do seu tipo e os cálculos de composição e energia estão conferidos numericamente. A validação reúne **110 verificações unitárias** (equilíbrio, nomes únicos, Pistache ajustado, ausência de referências antigas, açúcar invertido e arredondamento), **66 verificações E2E de conteúdo no Chrome** e **45 verificações E2E da aplicação dos novos ícones**.
 - Testes E2E em Chrome cobrem: navegação das cinco abas, calculadora ao vivo, troca de ingredientes (creme 15% → 20% → fresco 35%), exclusão e restauração de receitas/modelos, ingredientes personalizados, energia, escala arredondada, backup/importação, PWA, layout móvel, conteúdo da aba Dicas, migração de estados antigos, assinatura Fábrica, dica do açúcar e maturação, dica de gomas/neutro e tabela detalhada com cabeçalhos completos e rolagem horizontal no celular.
 - O modo `file://` renderiza, recalcula e restaura rascunhos; service worker e instalação como PWA exigem HTTP(S).
 - A base de ingredientes é própria do projeto e incorpora referências técnicas públicas citadas na seção seguinte.
