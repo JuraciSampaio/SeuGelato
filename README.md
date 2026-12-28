@@ -4,7 +4,7 @@ Aplicativo web (PWA) em português para formular, equilibrar e guardar receitas 
 
 ## Identidade
 
-**Seu Gelato** — calculadora de gelato & sorbet. A página principal usa a assinatura editorial **Fábrica de gelato e sorbet artesanal**. O ícone tem fundo creme, ilustração em traço de uma taça de gelato com cereja vermelha e a assinatura **Seu Gelato — Receitas & Segredos**. Os arquivos em `icons/` trazem a arte nas versões 192, 512, maskable, Apple e SVG. A versão maskable tem o fundo creme preenchido de ponta a ponta e a arte concentrada na zona segura, pronta para os recortes do Android.
+**Seu Gelato** — calculadora de gelato & sorbet. A página principal usa a assinatura editorial **Calculadora de gelatos e sorbetos artesanais**. O ícone usa uma ilustração em traço de uma taça de gelato com cereja vermelha sobre fundo creme quente em degradê suave. A taça ocupa a maior parte do quadrado, sem texto miúdo, para continuar legível nos tamanhos pequenos: aparece com **52 px** no cabeçalho do computador e **46 px** no celular. Os arquivos em `icons/` trazem a arte nas versões 192, 512, maskable, Apple e SVG. A versão maskable tem o fundo preenchido de ponta a ponta e a arte concentrada na zona segura, pronta para os recortes do Android.
 
 ## Qual linguagem foi usada — e por quê
 
@@ -47,6 +47,14 @@ A pasta `gelato-studio` é o site. Envie o conteúdo dela — com `index.html` n
 - **GitHub Pages**: repositório **público**, arquivos na raiz da branch `main`; em Settings → Pages, escolha Deploy from a branch → `main` / `(root)`.
 
 No celular: Chrome (Android), menu ⋮ → **Instalar aplicativo**; Safari (iPhone), Compartilhar → **Adicionar à Tela de Início**. Depois da primeira visita, o app funciona offline. O manifest usa caminhos relativos, portanto funciona também em subdiretórios como `/seu-gelato/`.
+
+### Atualizações e modo offline
+
+- O service worker usa **rede primeiro**: ao abrir ou recarregar normalmente o site com internet, os arquivos publicados são buscados direto da rede e o cache é atualizado com eles. Não é necessário `Ctrl+F5`.
+- Sem internet, o app usa a última cópia guardada no cache e continua funcionando. O cache tem o nome `seu-gelato-v9`.
+- Ao voltar para o app, ao recuperar a conexão e a cada 30 minutos, a página procura uma atualização do service worker. Quando há uma nova versão, ela assume o controle e a tela recarrega sozinha uma vez. A primeira instalação não recarrega.
+- A transição da estratégia antiga (`cache primeiro`) para esta pode causar **uma última recarga automática** na primeira abertura após a publicação.
+- Ao publicar uma alteração, aumente o número em `const CACHE = 'seu-gelato-v9'` (por exemplo, `v10`, `v11`) para que o navegador detecte um service worker novo. O código só apaga caches que começam com `seu-gelato-`.
 
 ## Dados e backup
 

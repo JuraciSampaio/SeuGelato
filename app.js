@@ -1224,7 +1224,27 @@
   function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
     if (!/^https?:$/.test(location.protocol)) return;
-    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    let hadController = !!navigator.serviceWorker.controller;
+    let reloadingForUpdate = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      // A primeira instalação não deve recarregar a página.
+      if (!hadController) { hadController = true; return; }
+      if (reloadingForUpdate) return;
+      reloadingForUpdate = true;
+      window.location.reload();
+    });
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').then((registration) => {
+        const checkForUpdate = () => {
+          if (document.visibilityState === 'visible') registration.update().catch(() => {});
+        };
+        // Ao voltar para o app, ao recuperar a internet e a cada 30 minutos,
+        // procura uma publicação nova. O service worker assume e atualiza a tela.
+        document.addEventListener('visibilitychange', checkForUpdate);
+        window.addEventListener('online', checkForUpdate);
+        setInterval(checkForUpdate, 30 * 60 * 1000);
+      }).catch(() => {});
+    });
   }
 
   function attachManifest() {
