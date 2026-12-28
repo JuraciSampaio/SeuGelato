@@ -1227,10 +1227,22 @@
     window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
   }
 
+  function attachManifest() {
+    // O navegador bloqueia a leitura do manifest em file:// por CORS.
+    // O HTML é usado tanto aberto direto quanto hospedado; o manifest só faz sentido via HTTP(S).
+    if (!/^https?:$/.test(location.protocol)) return;
+    if (document.querySelector('link[rel="manifest"]')) return;
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = 'manifest.webmanifest';
+    document.head.appendChild(link);
+  }
+
   function init() {
     cloneMobileNav();
     initCustomFormOptions();
     bindEvents();
+    attachManifest();
     registerServiceWorker();
     const fromHash = location.hash.replace('#', '');
     let initial = TABS.includes(fromHash) ? fromHash : (TABS.includes(state.activeTab) ? state.activeTab : 'gelato');

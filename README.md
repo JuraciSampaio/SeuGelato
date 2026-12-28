@@ -32,8 +32,9 @@ Se no futuro o projeto precisar de **conta em vários aparelhos, sincronização
 
 ## Como usar
 
-1. Abra `index.html` no navegador. A calculadora e o salvamento local funcionam diretamente via `file://`.
+1. Abra `index.html` no navegador. A calculadora e o salvamento local funcionam diretamente via `file://`, sem erros no console: nesse modo o manifest e o service worker não são carregados.
 2. Para **instalar como aplicativo no celular** e ter o service worker, o site precisa estar em `http://localhost` ou em `https://`.
+3. **No Windows**, se o duplo clique em `index.html` abrir um navegador antigo (Internet Explorer) ou uma tela sem formatação, use `ABRIR_SEU_GELATO.cmd`: ele localiza o Chrome ou o Edge instalado e abre o arquivo diretamente, sem mudar a associação padrão do sistema. Também é possível clicar com o botão direito em `index.html` → **Abrir com** → **Google Chrome** ou **Microsoft Edge**.
 
 Teclas e atalhos: `/` foca a busca na aba Receitas; `Esc` fecha janelas. O nome da receita é editável no topo da calculadora.
 
@@ -115,15 +116,16 @@ gelato-studio/
 ├── manifest.webmanifest    identidade e instalação do PWA
 ├── sw.js                   cache offline do app shell
 ├── icons/                  ícones 192/512, maskable, Apple e SVG — taça com cereja e assinatura
+├── ABRIR_SEU_GELATO.cmd    atalho para Windows que abre o app no Chrome ou no Edge
 └── README.md               este arquivo
 ```
 
 ## Qualidade e testes
 
 - `data.js`/`logic.js` não dependem do DOM e são testáveis em Node.
-- Todos os **16 modelos** estão dentro das metas do seu tipo e os cálculos de composição e energia estão conferidos numericamente. A validação reúne **110 verificações unitárias** (equilíbrio, nomes únicos, Pistache ajustado, ausência de referências antigas, açúcar invertido e arredondamento), **66 verificações E2E de conteúdo no Chrome** e **45 verificações E2E da aplicação dos novos ícones**.
+- Todos os **16 modelos** estão dentro das metas do seu tipo e os cálculos de composição e energia estão conferidos numericamente. A validação reúne **110 verificações unitárias** (equilíbrio, nomes únicos, Pistache ajustado, ausência de referências antigas, açúcar invertido e arredondamento), **66 verificações E2E de conteúdo no Chrome**, **45 verificações E2E dos novos ícones** e **30 verificações E2E de abertura direta via file:// e do PWA em HTTP**.
 - Testes E2E em Chrome cobrem: navegação das cinco abas, calculadora ao vivo, troca de ingredientes (creme 15% → 20% → fresco 35%), exclusão e restauração de receitas/modelos, ingredientes personalizados, energia, escala arredondada, backup/importação, PWA, layout móvel, conteúdo da aba Dicas, migração de estados antigos, assinatura Fábrica, dica do açúcar e maturação, dica de gomas/neutro e tabela detalhada com cabeçalhos completos e rolagem horizontal no celular.
-- O modo `file://` renderiza, recalcula e restaura rascunhos; service worker e instalação como PWA exigem HTTP(S).
+- O modo `file://` renderiza, recalcula e restaura rascunhos sem erros. Ao servir por HTTP(S), o app injeta o link do manifest automaticamente, registra o service worker e ativa instalação/offline; em `file://` ambos ficam desligados porque o navegador bloqueia o manifest por CORS.
 - A base de ingredientes é própria do projeto e incorpora referências técnicas públicas citadas na seção seguinte.
 
 ## Referências técnicas
