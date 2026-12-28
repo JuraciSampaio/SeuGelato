@@ -1556,7 +1556,7 @@
     },
     {
       "id": "modelo-fiordilatte",
-      "name": "Fiordilatte",
+      "name": "Fior di Latte",
       "type": "gelato",
       "notes": "",
       "rows": [
