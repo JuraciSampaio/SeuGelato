@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Seu Gelato — Calculadora de Gelato e Sorbet",
+  "short_name": "Seu Gelato",
+  "description": "Seu Gelato — calculadora e caderno de receitas de gelato e sorbet: açúcares, gordura, sólidos, energia, PAC e POD. Salve receitas e use no celular.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f1e7",
+  "theme_color": "#7c2348",
+  "categories": ["food", "productivity", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

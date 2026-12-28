@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7c2348">
+  <meta name="description" content="Seu Gelato — calculadora e caderno de receitas de gelato e sorbet com análise de açúcares, gordura, sólidos totais, proteína, água, energia, PAC e POD. Salve suas receitas e consulte onde estiver.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Seu Gelato">
+  <title>Seu Gelato — Calculadora de gelato e sorbet</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="#gelato" data-go-tab="gelato" aria-label="Seu Gelato — ir para a calculadora de gelato">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="icons/icon-192.png" width="43" height="43" alt="">
+        </span>
+        <span class="brand-copy">
+          <strong>Seu Gelato</strong>
+          <span>calculadora de gelato &amp; sorbet</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Seções do aplicativo">
+        <button type="button" class="nav-tab is-active" role="tab" id="tab-gelato" data-tab="gelato" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11a4.5 4.5 0 0 1 3-6 4.4 4.4 0 0 1 7 1 4 4 0 0 1 2 7H8.5A4 4 0 0 1 7 11Z"/><path d="m8 14 4 7 4-7"/><path d="m9.5 16 2 1m4-3-3 5"/></svg>
+          <span>Gelato</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-sorbet" data-tab="sorbet" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8 12.5h8L12 21Z"/><path d="M9 8c1.5-2 4.5-2 6 0"/></svg>
+          <span>Sorbet</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-receitas" data-tab="receitas" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11a2 2 0 0 1 2 2V21l-4-2.5L10 21V6.5a2 2 0 0 0-2-2H5Z"/><path d="M5 4.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M8 9h6m-6 3.5h6"/></svg>
+          <span>Receitas</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-explicacao" data-tab="explicacao" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.5-1 5.3-1 8 .7 2.7-1.7 5.5-1.7 8-.7v13c-2.5-1-5.3-1-8 .7-2.7-1.7-5.5-1.7-8-.7Z"/><path d="M12 6.2V19"/></svg>
+          <span>Explicação</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-dicas" data-tab="dicas" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.7 10.7c.7.6 1.2 1.4 1.4 2.3h4.6c.2-.9.7-1.7 1.4-2.3A6 6 0 0 0 12 3Z"/></svg>
+          <span>Dicas</span>
+        </button>
+      </nav>
+
+      <div class="autosave-status" id="autosaveStatus" title="Suas alterações são guardadas automaticamente neste aparelho">
+        <span class="autosave-dot"></span><span id="autosaveText">Rascunho salvo</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="main-shell">
+    <section id="panel-calc" class="tab-panel" role="tabpanel" aria-label="Calculadora de formulação">
+      <div id="calculatorMount"></div>
+    </section>
+
+    <section id="panel-receitas" class="tab-panel" role="tabpanel" aria-labelledby="tab-receitas" hidden>
+      <div class="page-intro recipes-intro">
+        <div>
+          <span class="eyebrow">Caderno de receitas</span>
+          <h1>Receitas prontas para repetir — ou aperfeiçoar.</h1>
+          <p>Abra um modelo, ajuste os ingredientes e salve suas versões. Tudo fica guardado neste aparelho; você também pode exportar um arquivo de backup.</p>
+        </div>
+        <div class="intro-actions">
+          <button class="btn btn-ghost-dark" id="btnExportRecipes" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>Exportar backup
+          </button>
+          <button class="btn btn-ghost-dark" id="btnImportRecipes" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8M5 20h14"/></svg>Importar
+          </button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <div class="recipes-controls">
+        <label class="search-field recipe-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.4 4.4"/></svg>
+          <span class="sr-only">Buscar nas receitas</span>
+          <input id="recipeSearch" type="search" placeholder="Buscar receita ou ingrediente…" autocomplete="off">
+        </label>
+        <div class="chip-row" id="recipeFilters" role="group" aria-label="Filtrar receitas">
+          <button type="button" class="filter-chip is-active" data-filter="all">Todas</button>
+          <button type="button" class="filter-chip" data-filter="gelato">Gelato</button>
+          <button type="button" class="filter-chip" data-filter="sorbet">Sorbet</button>
+          <button type="button" class="filter-chip" data-filter="balanced">Só equilibradas</button>
+        </div>
+      </div>
+
+      <section class="recipes-section" aria-labelledby="savedTitle">
+        <div class="section-line">
+          <h2 id="savedTitle">Minhas receitas <span class="count-badge" id="savedCount">0</span></h2>
+          <p>Suas fórmulas salvas neste aparelho, com os valores do momento em que foram guardadas.</p>
+        </div>
+        <div id="savedRecipes" class="recipe-grid"></div>
+      </section>
+
+      <section class="recipes-section" aria-labelledby="modelsTitle">
+        <div class="section-line section-line-action">
+          <div>
+            <h2 id="modelsTitle">Modelos de receitas <span class="count-badge" id="modelsCount">0</span></h2>
+            <p>Receitas prontas para servir de ponto de partida. Abra, ajuste e salve a sua versão. Você pode excluir os modelos que não usa e restaurá-los depois.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-small" id="btnRestoreModels" data-restore-models="1" hidden>Restaurar modelos removidos <span class="count-badge" id="hiddenModelsCount">0</span></button>
+        </div>
+        <div id="modelRecipes" class="recipe-grid"></div>
+      </section>
+    </section>
+
+    <section id="panel-explicacao" class="tab-panel" role="tabpanel" aria-labelledby="tab-explicacao" hidden>
+      <div class="explain-page">
+        <header class="explain-hero">
+          <span class="eyebrow">Entenda antes de ajustar</span>
+          <h1>A ciência por trás de uma bola de gelato.</h1>
+          <p>Esta é a explicação da calculadora: o que cada número significa, de onde vieram as metas e como usar PAC e POD para chegar a uma textura macia, equilibrada e agradável de servir.</p>
+          <div class="explain-hero-tags"><span>Açúcares</span><span>Gordura</span><span>Sólidos</span><span>Água</span><span>Energia</span><span>PAC</span><span>POD</span></div>
+        </header>
+
+        <article class="explain-card explain-intro">
+          <span class="kicker">A ideia em uma frase</span>
+          <h2>Gelato é uma mistura de água, açúcares, gordura e sólidos — congelada com ar e carinho.</h2>
+          <p>As porcentagens desta calculadora são calculadas sobre a <strong>massa total da mistura</strong>, antes de bater. Se você tem 1.000 g de mistura e 180 g de açúcares, isso é <strong>18% de açúcares</strong>. Água, gordura, proteínas e outros sólidos completam os 100%. O <strong>overrun</strong> (ar incorporado no batimento) aumenta o volume, mas não muda a massa nem essas porcentagens.</p>
+          <div class="formula-strip"><span>Sólidos totais</span><b>=</b><span>açúcares + carboidratos sem açúcar + gordura + proteína + outros sólidos</span><b>→</b><span>Água = 100% − sólidos totais</span></div>
+        </article>
+
+        <article class="explain-card explain-energy">
+          <div class="explain-card-head"><span class="metric-symbol symbol-energy">En</span><h2>Energia: kcal por 100 g</h2></div>
+          <p>A energia é estimada pelos fatores de Atwater: <strong>4 kcal por grama de carboidratos disponíveis, 4 kcal por grama de proteína e 9 kcal por grama de gordura</strong>. O cálculo soma os carboidratos totais — açúcares e carboidratos sem açúcar — e aplica esses fatores. O resultado é uma estimativa da energia por 100 g de mistura, não do gelato depois de incorporar ar (overrun).</p>
+          <div class="formula-strip"><span>Energia (kcal/100 g)</span><b>=</b><span>((açúcares + carboidratos sem açúcar) × 4 + proteína × 4 + gordura × 9) ÷ massa total × 100</span></div>
+          <p class="explain-note">Exemplo: o Fiordilatte fica em torno de <strong>191 kcal/100 g</strong>. Fibras e polióis podem ter menos calorias do que os carboidratos comuns; como esta estimativa não faz essa distinção, ela é uma boa referência comparativa, mas não substitui um rótulo nutricional regulamentar. A energia estimada de cada ingrediente também aparece na biblioteca e ao criar ou editar um ingrediente personalizado.</p>
+        </article>
+
+        <div class="explain-grid">
+          <article class="explain-card">
+            <div class="explain-card-head"><span class="metric-symbol symbol-sugar">Aç</span><h2>Açúcares</h2></div>
+            <p>São os açúcares que adoçam e abaixam o ponto de congelamento: sacarose, dextrose, frutose, lactose, açúcares da fruta e dos derivados doces. O indicador <em>Açúcares</em> reúne os açúcares livres, enquanto a lactose do leite aparece separada em “carboidratos sem açúcar”; para PAC e POD, as duas frações entram no cálculo.</p>
+            <dl><div><dt>Gelato</dt><dd>16% a 22%</dd></div><div><dt>Sorbet</dt><dd>20% a 22%</dd></div></dl>
+            <p class="explain-note">Açúcar demais deixa enjoativo e mole; de menos deixa sem doçura e duro. Mas o tipo de açúcar importa tanto quanto a quantidade — é aí que entram PAC e POD.</p>
+          </article>
+          <article class="explain-card">
+            <div class="explain-card-head"><span class="metric-symbol symbol-fat">Go</span><h2>Gordura</h2></div>
+            <p>Vem do creme, leite integral, leite em pó, manteiga de cacau, chocolates, pastas e oleaginosas. Dá cremosidade, corpo, maciez na boca e transporta sabores lipossolúveis.</p>
+            <dl><div><dt>Gelato</dt><dd>6% a 12%</dd></div><div><dt>Sorbet</dt><dd>só a gordura natural da fruta</dd></div></dl>
+            <p class="explain-note">Pouca gordura: sensação mais aguada e cristais maiores. Gordura demais: cobertura pesada na boca, sabor mascarado e estrutura que pode parecer gordurosa.</p>
+          </article>
+          <article class="explain-card">
+            <div class="explain-card-head"><span class="metric-symbol symbol-solids">St</span><h2>Sólidos totais</h2></div>
+            <p>É tudo que não é água: açúcares, gorduras, proteínas, lactose, fibras, estabilizantes e minerais. Dão corpo, viscosidade e ajudam a segurar o ar e a água.</p>
+            <dl><div><dt>Gelato</dt><dd>32% a 42%</dd></div><div><dt>Sorbet</dt><dd>28% a 34%</dd></div></dl>
+            <p class="explain-note">Mais sólidos costumam deixar a mistura mais densa e menos gelada; menos sólidos deixam mais leve, mas com mais água livre para formar gelo. O equilíbrio também depende da gordura e dos açúcares.</p>
+          </article>
+          <article class="explain-card">
+            <div class="explain-card-head"><span class="metric-symbol symbol-protein">Pr</span><h2>Proteína</h2></div>
+            <p>Vem principalmente do leite, creme, leite em pó e ovos. Ajuda a estabilizar a emulsão de gordura e a espuma, contribuindo para a textura cremosa e para a incorporação de ar.</p>
+            <dl><div><dt>Gelato</dt><dd>valor informativo</dd></div><div><dt>Sorbet</dt><dd>geralmente ausente</dd></div></dl>
+            <p class="explain-note">A proteína é apresentada como informação de acompanhamento, sem faixa de aprovação. Leites e cremes diferentes mudam bastante esse valor e ajudam a explicar diferenças de corpo, espuma e cremosidade.</p>
+          </article>
+          <article class="explain-card">
+            <div class="explain-card-head"><span class="metric-symbol symbol-water">Ág</span><h2>Água</h2></div>
+            <p>Não é só a que você adiciona: leite, creme, frutas e ovos também trazem água. É o complemento dos sólidos totais. Quanto mais água livre, mais gelo pode se formar e mais duro o produto tende a ficar.</p>
+            <dl><div><dt>Gelato</dt><dd>58% a 68%</dd></div><div><dt>Sorbet</dt><dd>66% a 72%</dd></div></dl>
+            <p class="explain-note">A água é o espelho dos sólidos: se os sólidos sobem, a água cai. Uma mistura bem formulada congela e bate de forma que os cristais fiquem pequenos e a textura, macia.</p>
+          </article>
+          <article class="explain-card explain-extra">
+            <div class="explain-card-head"><span class="metric-symbol symbol-other">+</span><h2>Carboidratos sem açúcar e outros sólidos</h2></div>
+            <p><strong>Carboidratos sem açúcar</strong> incluem lactose do leite, amidos e maltodextrina. A lactose tem baixa doçura, mas contribui para o PAC. Já a maltodextrina acrescenta corpo com pouco efeito na doçura. <strong>Outros sólidos</strong> reúnem fibras (inulina, polidextrose), estabilizantes (goma de alfarroba, liga neutra), minerais e sal.</p>
+            <p class="explain-note">O app calcula essas duas frações e mostra tudo na composição detalhada, mesmo sem transformá-las em metas próprias.</p>
+          </article>
+        </div>
+
+        <article class="explain-card explain-pacpod">
+          <span class="kicker">Textura & sabor</span>
+          <h2>PAC e POD: os números que fazem o gelato funcionar na colher.</h2>
+          <p><strong>PAC (Poder Anticongelante)</strong> mede o quanto os açúcares abaixam o ponto de congelamento em relação à sacarose. Mais PAC = mistura congela em temperatura mais baixa, fica mais macia e derrete mais cedo. <strong>POD (Poder Edulcorante)</strong> mede a doçura percebida em relação à sacarose. Os dois são calculados separadamente porque cada açúcar tem um comportamento diferente.</p>
+          <div class="formula-panel">
+            <div><code>PAC = Σ (gramas do ingrediente × PAC do ingrediente) ÷ massa total × 10</code></div>
+            <div><code>POD = Σ (gramas do ingrediente × POD do ingrediente) ÷ massa total × 10</code></div>
+          </div>
+          <p>A escala usa a sacarose como referência: <strong>PAC 100 e POD 100</strong>. Exemplo: a dextrose tem PAC alto (190) e POD mais baixo (70). Ela amolece sem adoçar tanto quanto o açúcar comum. Já a frutose é muito doce (POD 160) e também alta em PAC (190). A lactose do leite tem PAC relevante (100), mas quase não adoça (POD 16).</p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Açúcar</th><th>PAC relativo</th><th>POD relativo</th><th>Efeito prático</th></tr></thead>
+              <tbody>
+                <tr><td>Sacarose (açúcar comum)</td><td>100</td><td>100</td><td>Referência: corpo, doçura e estrutura.</td></tr>
+                <tr><td>Dextrose</td><td>190</td><td>70</td><td>Aumenta muito a maciez; menos doce; ajuda a controlar a cristalização.</td></tr>
+                <tr><td>Açúcar invertido</td><td>190</td><td>130</td><td>Mais doce e mais anticongelante; retém umidade.</td></tr>
+                <tr><td>Frutose</td><td>190</td><td>160</td><td>Muito doce e amolece bastante; usar com cautela.</td></tr>
+                <tr><td>Glicose em pó (DE 38–42)</td><td>90</td><td>45</td><td>Corpo e elasticidade com pouca doçura.</td></tr>
+                <tr><td>Maltodextrina</td><td>30</td><td>15</td><td>Enche de sólidos com impacto mínimo no sabor e na textura.</td></tr>
+                <tr><td>Lactose (do leite)</td><td>100</td><td>16</td><td>Baixa doçura, contribui para sólidos e PAC.</td></tr>
+                <tr><td>Açúcares de fruta</td><td>190*</td><td>130*</td><td>Estimativa por mistura de glicose/frutose da fruta.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote">* Os fatores de fruta são uma estimativa de trabalho para os carboidratos simples naturais. A composição varia com a variedade, maturação e processo. Os fatores de sacarose, dextrose, invertido, frutose, glicose, maltodextrina e lactose seguem a tabela de referência adotada e a literatura técnica, com os intervalos arredondados para valores práticos.</p>
+          <div class="target-pair">
+            <div class="target-box gelato-target"><span>Faixa de referência • Gelato</span><strong>PAC 220–300</strong><small>POD 140–200</small><p>Faixas de literatura para gelato de leite. Para uma textura mais macia, fique confortavelmente dentro da faixa e prove na sua temperatura de serviço.</p></div>
+            <div class="target-box sorbet-target"><span>Faixa de referência • Sorbet</span><strong>PAC 280–340</strong><small>POD 200–270</small><p>Sem a gordura do leite, o sorbet pede mais PAC para não ficar duro ou cristalizar. O POD mais alto equilibra a acidez e o frescor da fruta.</p></div>
+          </div>
+          <p class="footnote">As metas de açúcares, gordura, sólidos e água do gelato e as metas de açúcares e sólidos do sorbet são referências de equilíbrio adotadas pelo aplicativo. As faixas de PAC e POD complementam essas metas com base na literatura técnica.</p>
+        </article>
+
+        <div class="explain-two-col">
+          <article class="explain-card">
+            <span class="kicker">Dois estilos, duas lógicas</span>
+            <h2>Gelato x Sorbet</h2>
+            <div class="table-scroll">
+              <table class="data-table compare-table">
+                <thead><tr><th>Parâmetro</th><th>Gelato</th><th>Sorbet</th></tr></thead>
+                <tbody>
+                  <tr><td>Base</td><td>Leite, creme, ovos, leite em pó</td><td>Fruta/polpa, água, açúcares, fibras</td></tr>
+                  <tr><td>Açúcares</td><td>16–22%</td><td>20–22%</td></tr>
+                  <tr><td>Gordura</td><td>6–12%</td><td>natural da fruta</td></tr>
+                  <tr><td>Sólidos totais</td><td>32–42%</td><td>28–34%</td></tr>
+                  <tr><td>Água</td><td>58–68%</td><td>66–72%</td></tr>
+                  <tr><td>PAC</td><td>220–300</td><td>280–340</td></tr>
+                  <tr><td>POD</td><td>140–200</td><td>200–270</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="explain-note">No sorbet, boas práticas incluem inulina até 50 g por kg de mistura, polidextrose em 2–4% e atenção ao total de dextrose + glicose (referência em torno de 8% no máximo, embora as receitas variem). São orientações práticas, não regras rígidas.</p>
+          </article>
+          <article class="explain-card">
+            <span class="kicker">Leitura do painel</span>
+            <h2>Como ler os indicadores da calculadora</h2>
+            <ul class="explain-list">
+              <li><span class="status-dot ok"></span><strong>Na meta:</strong> o valor está dentro da faixa de referência para o tipo escolhido.</li>
+              <li><span class="status-dot low"></span><strong>Abaixo da meta:</strong> clique na sugestão do painel para entender o que aumentar.</li>
+              <li><span class="status-dot high"></span><strong>Acima da meta:</strong> veja o que reduzir — sempre conferindo os outros indicadores depois da mudança.</li>
+              <li><span class="status-dot neutral"></span><strong>Informativo:</strong> aparece no painel, mas não conta como acerto ou erro (proteína, por exemplo).</li>
+            </ul>
+            <p>O <strong>índice de equilíbrio</strong> considera apenas as metas principais. Um gelato pode estar dentro das faixas e ainda precisar de ajuste de sabor, maturação ou batimento. A calculadora é uma bússola, não um certificado.</p>
+          </article>
+        </div>
+
+        <article class="explain-card">
+          <span class="kicker">Guia de ajustes</span>
+          <h2>O que fazer quando um número sai da meta</h2>
+          <div class="table-scroll">
+            <table class="data-table guide-table">
+              <thead><tr><th>Indicador</th><th>Se estiver baixo</th><th>Se estiver alto</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Açúcares</strong></td><td>Adicione sacarose ou reduza a parte líquida. Lembre que 10 g de açúcar em 1 kg alteram cerca de 1 ponto percentual.</td><td>Reduza açúcares adicionados ou aumente a proporção de leite/água/polpa com baixo açúcar.</td></tr>
+                <tr><td><strong>Gordura</strong></td><td>Use mais creme, leite integral, leite em pó integral ou outra fonte gordurosa.</td><td>Troque parte do creme por leite, reduza manteiga de cacau/pastas gordurosas.</td></tr>
+                <tr><td><strong>Sólidos totais</strong></td><td>Adicione leite em pó, inulina ou maltodextrina; reduza a água/líquidos.</td><td>Aumente a água ou ingredientes líquidos; reduza pós e açúcares.</td></tr>
+                <tr><td><strong>PAC</strong></td><td>A textura tende a ficar firme. Substitua parte da sacarose por dextrose (mais PAC, menos doce) ou use um pouco de invertido.</td><td>O gelato tende a ficar mole e derreter rápido. Reduza dextrose/frutose/invertido e aumente a proporção de sacarose.</td></tr>
+                <tr><td><strong>POD</strong></td><td>Falta doçura percebida. Aumente sacarose ou use um pouco de frutose/invertido, vigiando o PAC.</td><td>Pode ficar enjoativo. Reduza frutose/invertido/sacarose ou substitua parte por dextrose/maltodextrina.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="explain-note"><strong>Faça uma mudança por vez.</strong> Ajustar açúcar muda açúcares, sólidos totais, PAC e POD ao mesmo tempo. Anote o que mudou e compare.</p>
+        </article>
+
+        <article class="explain-card explain-pacpod">
+          <span class="kicker">Método e transparência</span>
+          <h2>De onde vêm os números — e o que eles não prometem</h2>
+          <div class="method-grid">
+            <div><h3>Base de ingredientes</h3><p>A biblioteca reúne, por 100 g, os teores de açúcares, carboidratos sem açúcar, gorduras, proteínas e outros sólidos de cada ingrediente. As frutas do sorbet usam valores próprios para o cálculo. Os modelos são receitas prontas do app: quando necessário, pequenas trocas de açúcares, água e inulina colocam-nos dentro das metas de composição, PAC e POD.</p></div>
+            <div><h3>PAC e POD estimados</h3><p>Para cada ingrediente, a contribuição é calculada conforme o perfil predominante de seus açúcares. Leites e cremes contribuem pela lactose; frutas, pelos açúcares simples naturais; dextrose, sacarose e maltodextrina usam os fatores da tabela. É uma estimativa útil para comparar e ajustar, não uma medida laboratorial.</p></div>
+            <div><h3>Decisões desta versão</h3><p>Adotam-se lactose com PAC 100 / POD 16 e maltodextrina com PAC 30 / POD 15. Para fatores que admitem faixa, usa-se um valor central documentado. A composição detalhada mostra de onde cada ponto veio.</p></div>
+            <div><h3>O que não está incluído</h3><p>Não calculamos ponto de congelamento em °C, água livre, atividade de água, vida de prateleira, cristalização dependente do tempo, overrun, custo nem rotulagem nutricional regulatória. O resultado depende também da qualidade dos ingredientes, da maturação, do equipamento e da temperatura de serviço.</p></div>
+          </div>
+          <h3>Fontes e leituras</h3>
+          <ul class="sources-list">
+            <li><a href="https://frozen.modernist.food/docs/sugar-reference/" target="_blank" rel="noopener">Modernist Food — Sugar Reference</a>: tabela de POD/PAC e método de cálculo do PAC.</li>
+            <li><a href="https://freegelatobalancing.app/ingredients/data/balancing-ranges" target="_blank" rel="noopener">Free Gelato Balancing — faixas de equilíbrio</a> e <a href="https://freegelatobalancing.app/blog/pac" target="_blank" rel="noopener">artigo sobre PAC</a>: faixas de referência para gelato e sorbet.</li>
+            <li><a href="https://les-vergers-boiron.com/en_gb/balancing-sorbets-and-ice-creams/help-glossary/" target="_blank" rel="noopener">Les Vergers Boiron — Help &amp; Glossary</a>: glossário de balanceamento de sorvetes e sorbets.</li>
+          </ul>
+          <p class="footnote">As faixas são referências práticas para começar os testes. A receita, o equipamento e o paladar têm a palavra final.</p>
+        </article>
+
+        <details class="faq-card">
+          <summary>Perguntas frequentes</summary>
+          <div class="faq-body">
+            <h3>Por que os açúcares e a lactose aparecem separados?</h3>
+            <p>O indicador “açúcares” reúne os açúcares adicionados e naturais (sacarose, dextrose, frutose, lactose de derivados doces). A lactose do leite entra em “carboidratos sem açúcar”. Para PAC/POD, ela também é considerada: tem baixa doçura (POD 16), mas contribui para abaixar o ponto de congelamento (PAC 100). Por isso o app mostra as duas frações separadas.</p>
+            <h3>Posso usar um ingrediente que não está na lista?</h3>
+            <p>Sim. Na janela de ingredientes, escolha <strong>Criar ingrediente personalizado</strong> e informe os valores por 100 g do rótulo (ou de uma tabela confiável). Escolha o perfil de açúcar predominante para estimar PAC e POD. Ele fica salvo neste aparelho e aparece nas próximas receitas.</p>
+            <h3>Os valores de PAC e POD são exatos?</h3>
+            <p>Não. São estimativas baseadas em fatores médios. Marcas diferentes de leite em pó, creme, chocolate e polpa têm composições diferentes. Use os números para comparar alternativas e guiar o ajuste; confirme sempre com a prova de textura e congelamento.</p>
+            <h3>Por que a mesma receita pode dar um resultado diferente em outra calculadora?</h3>
+            <p>Porque cada tabela pode usar valores de referência diferentes para os açúcares ou classificar os ingredientes de outro modo. Aqui, a composição segue a base interna do app e os fatores de PAC/POD estão declarados na tabela acima. Isso permite entender e reproduzir o cálculo.</p>
+            <h3>Meus dados ficam guardados onde?</h3>
+            <p>Somente no armazenamento local do navegador deste aparelho. Nada é enviado para servidores. Ao trocar de celular ou limpar os dados do navegador, use <strong>Receitas → Exportar backup</strong> e guarde o arquivo JSON para reimportar depois.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="panel-dicas" class="tab-panel" role="tabpanel" aria-labelledby="tab-dicas" hidden>
+      <div class="explain-page tips-page">
+        <header class="explain-hero tips-hero">
+          <span class="eyebrow">Manual de bolso</span>
+          <h1>Dicas para acertar o ponto.</h1>
+          <p>Do primeiro teste à textura final: o que observar na prova, como ajustar a próxima receita, por que o açúcar aquecido vai a 84 °C, como usar a maturação e o açúcar invertido, como hidratar as gomas e quando as fibras ajudam — ou pedem cautela.</p>
+          <div class="explain-hero-tags"><span>Prova</span><span>Textura</span><span>Açúcar 84 °C</span><span>Maturação</span><span>Gomas e neutro</span><span>Açúcar invertido</span><span>Fibras</span></div>
+        </header>
+
+        <article class="explain-card tip-card tip-first">
+          <div class="tip-heading">
+            <span class="tip-number" aria-hidden="true">01</span>
+            <div><span class="kicker">Comece por aqui</span><h2>Faixa verde é ponto de partida — não é um veredito.</h2></div>
+          </div>
+          <p class="tip-lead">Estar dentro das faixas de açúcares, gordura, sólidos e PAC/POD indica que a fórmula está bem encaminhada. Ainda assim, cada receita precisa ser <strong>provada e aperfeiçoada</strong>: a textura final depende também dos ingredientes, da máquina, do tempo de batimento, da temperatura de serviço e do paladar de cada um.</p>
+          <p>Se ficou <strong>muito mole</strong>, ajuste a próxima produção observando o PAC, os sólidos e a temperatura de serviço. Se ficou <strong>duro demais</strong>, o caminho costuma estar no PAC baixo, nos sólidos altos ou na forma de servir. Faça <strong>uma mudança por vez</strong>, prove de novo e anote o resultado. A calculadora dá a direção; a colher dá a resposta.</p>
+          <blockquote class="tip-quote">“A fórmula equilibrada é uma hipótese. A prova é que mostra se ela funciona na sua produção.”</blockquote>
+        </article>
+
+        <article class="explain-card tip-card">
+          <div class="tip-heading">
+            <span class="tip-number" aria-hidden="true">02</span>
+            <div><span class="kicker">Da colher ao próximo lote</span><h2>Ficou mole? Duro? Use o sintoma para escolher o próximo teste.</h2></div>
+          </div>
+          <p>Antes de mudar a fórmula, prove uma porção em temperatura estável de serviço e anote o que sentiu. Um mesmo gelato pode parecer firme demais saindo do freezer e ficar ideal depois de alguns minutos na vitrine. Use a tabela como ponto de partida — ela não substitui a sua avaliação.</p>
+          <div class="table-scroll">
+            <table class="data-table tip-table">
+              <thead><tr><th>O que aconteceu</th><th>Leitura provável</th><th>O que testar na próxima receita</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Muito mole</strong> ou derrete rápido demais na vitrine</td><td>PAC alto, sólidos baixos ou exposição em temperatura alta</td><td>Reduza dextrose, açúcar invertido, frutose ou glicose em pó. Aumente um pouco a sacarose, os sólidos ou a gordura e recalcule. Confira se a vitrine está realmente fria.</td></tr>
+                <tr><td><strong>Duro, gelado, difícil de porcionar</strong></td><td>PAC baixo, sólidos totais altos ou água baixa</td><td>Troque parte da sacarose por dextrose ou açúcar invertido para subir o PAC. Revise sólidos e água, e sirva na temperatura adequada.</td></tr>
+                <tr><td><strong>Arenoso</strong>, com cristais grandes ou crocantes</td><td>PAC baixo para o seu congelamento, maturação curta ou oscilação de temperatura</td><td>Aumente o PAC com moderação, garanta a maturação e um congelamento rápido. Armazene longe da porta e evite descongelar e recongelar.</td></tr>
+                <tr><td><strong>Enjoativo</strong>, doce demais</td><td>POD alto</td><td>Reduza frutose, açúcar invertido ou sacarose. Parte dos açúcares pode virar dextrose ou maltodextrina, que adoçam menos.</td></tr>
+                <tr><td><strong>Sem graça</strong>, pouco doce</td><td>POD baixo</td><td>Aumente a sacarose. Se necessário, use pequena parte de frutose ou invertido e recalcule o PAC para não amolecer em excesso.</td></tr>
+                <tr><td><strong>Gorduroso ou pesado</strong> na boca</td><td>Gordura total acima do necessário</td><td>Reduza creme, manteiga de cacau ou pastas gordurosas e substitua por leite mais magro ou água, conforme o estilo.</td></tr>
+                <tr><td><strong>Aguado ou leve demais</strong></td><td>Gordura ou sólidos baixos; excesso de água livre</td><td>Aumente um pouco a gordura ou os sólidos e reduza a água. Confira o estabilizante e a maturação.</td></tr>
+                <tr><td><strong>Pegajoso, gosmento</strong></td><td>Excesso de fibras, estabilizantes ou sólidos</td><td>Reduza inulina, polidextrose ou goma; recalcule os sólidos e observe a sensação de boca.</td></tr>
+                <tr><td><strong>Derrete separando água</strong></td><td>Emulsão instável, maturação insuficiente, gordura baixa ou choque térmico</td><td>Homogeneíze bem, resfrie rápido, faça a maturação e mantenha a gordura na faixa. Evite oscilações de temperatura no armazenamento.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="explain-note"><strong>Anote a prova:</strong> data, sabor, temperatura de serviço, textura na primeira colheita, doçura, presença de cristais e tempo até derreter. No próximo teste, mude uma variável e compare. Use <strong>Salvar como nova</strong> para guardar cada versão sem perder a anterior.</p>
+        </article>
+
+        <article class="explain-card tip-card tip-sugar">
+          <div class="tip-heading">
+            <span class="tip-number" aria-hidden="true">03</span>
+            <div><span class="kicker">Açúcar bem distribuído</span><h2>Aquecimento e maturação evitam grãos de açúcar.</h2></div>
+          </div>
+          <p class="tip-lead">Acrescentar açúcar granulado direto a uma mistura fria e levar logo para a máquina pode deixar cristais sem dissolver. O resultado é uma sensação arenosa na boca — como se o gelato tivesse “areia” — mesmo quando o equilíbrio está correto no papel.</p>
+          <p>Ao aquecer, o açúcar se dissolve e se distribui de forma muito mais homogênea pela mistura. O ponto de referência é <strong>84 °C</strong>: mexa até a dissolução completa, desligue e não deixe ferver em excesso para não caramelizar nem alterar sabor e cor. Isso não vale só para receitas que “pedem calda”: sempre que o processo permitir, aquecer a base ou preparar uma calda é a forma mais segura de incorporar os açúcares.</p>
+          <div class="tip-methods">
+            <div class="tip-method">
+              <h3>Aquecer a base inteira</h3>
+              <p>Leve leite, creme, água e açúcares juntos até <strong>84 °C</strong>, mexendo com espátula, raspando o fundo e as laterais. Desligue ao atingir a temperatura. É o caminho mais direto para gelatos que já são preparados na panela.</p>
+            </div>
+            <div class="tip-method">
+              <h3>Fazer calda e incorporar</h3>
+              <p>Dissolva água e açúcar em fogo médio até 84 °C, coe se necessário e deixe esfriar. A calda fria pode entrar no leite, na fruta ou na mistura de sorbet. É um ótimo recurso para sorbets e para completar a base líquida.</p>
+            </div>
+          </div>
+          <ul class="tip-checklist">
+            <li><strong>Use termômetro calibrado.</strong> Ao chegar a 84 °C, desligue. Não caramelize.</li>
+            <li><strong>Deixe esfriar</strong> antes de adicionar calda quente a leite, creme, frutas ou ovos — e nunca coloque líquido quente na máquina.</li>
+            <li><strong>Se precisar corrigir a doçura depois de frio,</strong> use calda ou açúcar invertido já dissolvido. Evite jogar açúcar granulado diretamente na mistura gelada.</li>
+            <li><strong>Complete com a maturação:</strong> o descanso na geladeira termina de hidratar os sólidos e torna a percepção de boca mais lisa.</li>
+          </ul>
+          <p class="explain-note">Em sorbets, uma parte da água pode vir como calda: o que importa é manter as quantidades totais de açúcar e água. Sem aquecimento, só a maturação pode não ser suficiente para dissolver todo o açúcar — use os dois recursos juntos.</p>
+        </article>
+
+        <div class="explain-grid tips-pair tips-single">
+          <article class="explain-card tip-card">
+            <div class="tip-heading">
+              <span class="tip-number" aria-hidden="true">04</span>
+              <div><span class="kicker">Tempo bem usado</span><h2>Maturação: deixe a mistura amadurecer.</h2></div>
+            </div>
+            <p>Maturação é o descanso da mistura, já fria, antes de bater. Nesse tempo as proteínas e fibras hidratam, a gordura se organiza, o açúcar termina de se dissolver e a textura fica mais cremosa e estável.</p>
+            <ol class="tip-steps">
+              <li>Resfrie a mistura rapidamente, em banho de gelo ou equipamento próprio, até chegar perto de 4 °C.</li>
+              <li>Guarde em recipiente fechado, com filme em contato com a superfície, entre <strong>2 e 4 °C</strong>.</li>
+              <li>Deixe descansar por cerca de <strong>8 a 12 horas</strong> — no mínimo 4 horas. Sorbets costumam pedir de 4 a 12 horas.</li>
+              <li>Antes de bater, mexa se houver separação e confira se a mistura está bem homogênea.</li>
+            </ol>
+            <p class="explain-note">A maturação melhora a textura, mas não substitui higiene, resfriamento correto nem a pasteurização indicada para cada preparo.</p>
+          </article>
+
+          <article class="explain-card tip-card tip-gums">
+            <div class="tip-heading">
+              <span class="tip-number" aria-hidden="true">05</span>
+              <div><span class="kicker">Gomas e estabilizantes</span><h2>Neutro e goma de alfarroba pedem aquecimento a 84 °C.</h2></div>
+            </div>
+            <p>Estabilizantes são usados em quantidades pequenas para segurar água livre, controlar cristais de gelo e dar corpo. Cada goma se comporta de um jeito — e o calor certo faz diferença entre uma mistura bem hidratada e grumos ou pontos mal dissolvidos.</p>
+            <div class="tip-methods">
+              <div class="tip-method">
+                <h3>Neutro / liga neutra (com goma guar)</h3>
+                <p>Sempre que a receita usar <strong>Neutro / liga neutra</strong>, aqueça a calda ou a mistura base até <strong>84 °C</strong> antes de resfriar. A goma guar hidrata em frio, mas o neutro comercial costuma ser uma mistura de gomas e o aquecimento garante hidratação e distribuição uniformes, sem grumos. Siga a dose e o tempo indicados pelo fabricante.</p>
+              </div>
+              <div class="tip-method">
+                <h3>Goma de alfarroba</h3>
+                <p>A goma de alfarroba precisa de calor para hidratar e desenvolver a viscosidade. Aqueça a mistura a <strong>84 °C</strong>, mantenha por 2–5 minutos mexendo (ou o tempo indicado no rótulo) e depois resfrie rápido. Em líquido frio ela tende a empelotar e atuar pouco.</p>
+              </div>
+            </div>
+            <ul class="tip-checklist">
+              <li><strong>Evite grumos:</strong> misture primeiro a goma ou o neutro em pó com uma parte do açúcar, ainda secos, e depois incorpore ao líquido.</li>
+              <li><strong>Incorpore devagar</strong> em fio, mexendo sem parar; se usar liquidificador, siga as instruções do fabricante.</li>
+              <li><strong>Respeite o tempo de aquecimento</strong> e não deixe ferver forte. Resfrie rápido e faça a maturação.</li>
+              <li><strong>Não exagere na dose:</strong> gomas demais deixam a textura pegajosa, gosmenta ou “entalada”. Use balança de precisão.</li>
+            </ul>
+            <p class="explain-note">Resumo prático: para o <strong>neutro/liga neutra</strong> e para a <strong>goma de alfarroba</strong>, trate a mistura a 84 °C. A goma guar isolada hidrata em frio, mas o neutro pronto deve ser usado conforme o rótulo. Em todos os casos, aqueça antes de resfriar e nunca adicione líquido quente à máquina.</p>
+          </article>
+        </div>
+
+        <article class="explain-card tip-card tip-invert">
+          <div class="tip-heading">
+            <span class="tip-number" aria-hidden="true">06</span>
+            <div><span class="kicker">Doce e macio</span><h2>Açúcar invertido: o que é e como fazer em casa.</h2></div>
+          </div>
+          <p>No açúcar invertido, a sacarose se desdobra em glicose e frutose. O resultado tem <strong>PAC relativo 190 e POD relativo 130</strong> por grama de açúcar: amolece mais que a sacarose, mantém umidade, ajuda a retardar a cristalização e dá cremosidade. Por ser muito ativo, entra em substituição parcial — recalcúle sempre no app.</p>
+          <div class="tip-recipe">
+            <div class="tip-recipe-head"><span class="kicker">Receita-base</span><h3>Calda invertida a 75%</h3><p>Rende cerca de 1 kg. Faça em panela limpa, em local ventilado e com cuidado com o líquido quente.</p></div>
+            <div class="tip-recipe-grid">
+              <div>
+                <h4>Ingredientes</h4>
+                <ul class="tip-ingredients">
+                  <li><strong>750 g</strong> de açúcar refinado</li>
+                  <li><strong>250 g</strong> de água</li>
+                  <li><strong>1 g</strong> de ácido cítrico <span>(cerca de ¼ de colher de chá)</span> <em>ou</em> <strong>10–15 mL</strong> de limão coado</li>
+                  <li><strong>Uma pitada pequena</strong> de bicarbonato de sódio, para neutralizar ao final</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Modo de fazer</h4>
+                <ol class="tip-steps">
+                  <li>Junte água e açúcar na panela e aqueça até <strong>84 °C</strong>, mexendo até dissolver por completo.</li>
+                  <li>Acrescente o ácido cítrico ou o limão e mantenha entre <strong>80 e 84 °C</strong> por 20 a 30 minutos, em fogo baixo, sem ferver forte.</li>
+                  <li>Desligue quando a calda estiver levemente âmbar e ainda fluida. Espere amornar, junte o bicarbonato e misture.</li>
+                  <li>Passe para pote de vidro limpo e esterilizado, feche depois de frio e guarde na geladeira. Identifique com a data.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <p class="explain-note"><strong>Como usar:</strong> no app, escolha o ingrediente <em>Açúcar invertido (calda 75%)</em> — cada 100 g trazem cerca de 75 g de açúcares e 25 g de água. Comece substituindo de 5% a 15% dos açúcares totais e recalcule PAC, POD e sólidos. O produto caseiro pode variar em concentração: se a calda ficar mais rala ou mais espessa, ajuste os valores pelo rótulo ou pela receita. A inversão completa pede controle de pH, temperatura e tempo; esta é uma versão caseira de referência.</p>
+          <p class="explain-note">Se a calda escurecer ou cheirar a caramelo queimado, o sabor será alterado. Mantenha a faixa de 80–84 °C. Descarte se surgirem bolhas atípicas, mofo ou cheiro azedo.</p>
+        </article>
+
+        <article class="explain-card tip-card">
+          <div class="tip-heading">
+            <span class="tip-number" aria-hidden="true">07</span>
+            <div><span class="kicker">Estrutura sem açúcar</span><h2>Inulina, polidextrose e maltodextrina: quando usar.</h2></div>
+          </div>
+          <p>Esses ingredientes ajudam a dar corpo e a completar sólidos sem adoçar como o açúcar. Eles não substituem o equilíbrio de PAC/POD — apenas entram na composição como outros sólidos ou carboidratos. Use em pequenas proporções e observe textura e digestão.</p>
+          <div class="table-scroll">
+            <table class="data-table tip-table fiber-table">
+              <thead><tr><th>Ingrediente</th><th>O que acrescenta</th><th>Pontos positivos</th><th>Cuidados e quantidade</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Inulina</strong></td><td>Fibra solúvel; aumenta sólidos e cremosidade</td><td>Ajuda no corpo sem doçura; sensação mais encorpada; pode reduzir a percepção de “magro”.</td><td>Comece com 20–30 g por kg de mistura. A referência prática vai até 50 g/kg. Em excesso ou para pessoas sensíveis, pode causar gases e desconforto; também pode deixar textura pegajosa.</td></tr>
+                <tr><td><strong>Polidextrose</strong></td><td>Fibra de enchimento; corpo, viscosidade e sólidos</td><td>Pouco doce; ajuda a completar sólidos sem elevar o açúcar.</td><td>Referência de 2–4% da mistura (20–40 g/kg). Introduza aos poucos: volumes altos podem causar gases ou efeito laxativo. Pode mascarar sabores delicados.</td></tr>
+                <tr><td><strong>Maltodextrina</strong></td><td>Carboidrato de baixa dextrose equivalente; corpo e sólidos</td><td>Baixíssima doçura, PAC e POD baixos; ajuda a dar estrutura e boca cheia.</td><td>Evite exagerar: em excesso pode parecer pastosa, farinhenta ou pesada. Também soma calorias — recalcule a energia.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="explain-note"><strong>Estratégia prática:</strong> escolha uma fibra por vez, comece pela dose menor e aumente aos poucos. Recalcule os sólidos e prove em duas temperaturas. Em pessoas com síndrome do intestino irritável ou restrições alimentares, fibras fermentáveis podem não ser bem toleradas.</p>
+        </article>
+
+        <div class="explain-grid tips-pair">
+          <article class="explain-card tip-card">
+            <div class="tip-heading">
+              <span class="tip-number" aria-hidden="true">08</span>
+              <div><span class="kicker">Bater, congelar, guardar</span><h2>Pequenos gestos que protegem a textura.</h2></div>
+            </div>
+            <ul class="tip-checklist">
+              <li><strong>Bata a mistura bem gelada.</strong> Misture antes de colocar na máquina e evite bolhas de pó ou grumos.</li>
+              <li><strong>Congele rápido.</strong> Quanto mais rápido a temperatura cai, menores os cristais de gelo. Em casa, use o freezer no frio máximo e recipientes rasos.</li>
+              <li><strong>Feche bem e evite a porta do freezer.</strong> Oscilações de temperatura favorecem cristais grandes na superfície.</li>
+              <li><strong>Se possível, sirva em temperatura estável.</strong> O gelato costuma ficar melhor entre −10 e −12 °C; sorbets pedem um pouco mais de frio, por volta de −12 a −14 °C.</li>
+              <li><strong>Evite descongelar e recongelar.</strong> Se sobrar, mantenha bem fechado. Textura e higiene agradecem.</li>
+            </ul>
+          </article>
+          <article class="explain-card tip-card">
+            <div class="tip-heading">
+              <span class="tip-number" aria-hidden="true">09</span>
+              <div><span class="kicker">Método do melhor próximo lote</span><h2>Um caderno de provas vale mais que uma fórmula perfeita.</h2></div>
+            </div>
+            <ol class="tip-steps">
+              <li><strong>Salve cada versão.</strong> Use “Salvar como nova” depois de cada ajuste e escreva uma nota curta: “mais macio”, “menos doce”, “mais firme”.</li>
+              <li><strong>Anote a prova.</strong> Data, sabor, doçura, textura na primeira colheita, cristais, tempo de derretimento e temperatura de serviço.</li>
+              <li><strong>Mude uma variável por vez.</strong> Ex.: trocar 10 g de sacarose por dextrose; mexer só no PAC, sem alterar também gordura e doçura.</li>
+              <li><strong>Recalcule.</strong> Ajustar açúcar muda açúcares, sólidos, PAC e POD ao mesmo tempo. Confira o painel e as sugestões antes de bater.</li>
+              <li><strong>Compare às cegas quando puder.</strong> Provar as duas versões lado a lado ajuda muito mais do que confiar só na memória.</li>
+            </ol>
+          </article>
+        </div>
+
+        <article class="explain-card tip-card">
+          <span class="kicker">Segurança na cozinha</span>
+          <h2>Higiene, calor e armazenamento também fazem parte da receita.</h2>
+          <p>Use utensílios limpos, resfrie rapidamente a mistura e mantenha sempre a cadeia de frio. Ovos, leite e creme exigem cuidados sanitários; caldas quentes e misturas com ovos não devem ser adicionadas como líquido fervente. Siga as orientações sanitárias locais e as recomendações do fabricante da sua máquina. As dicas deste manual são orientações práticas de formulação e não substituem treinamento, emissão de laudo ou rotulagem nutricional obrigatória.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navegação rápida"></nav>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modal: adicionar ingrediente -->
+  <div class="modal-overlay" id="ingredientModal" hidden>
+    <div class="modal-panel modal-wide" role="dialog" aria-modal="true" aria-labelledby="ingredientModalTitle">
+      <header class="modal-head">
+        <div><span class="kicker" id="ingredientModalKicker">Biblioteca</span><h2 id="ingredientModalTitle">Adicionar ingrediente</h2></div>
+        <button type="button" class="icon-btn" data-close="ingredientModal" aria-label="Fechar">×</button>
+      </header>
+      <div class="modal-body">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.4 4.4"/></svg>
+          <span class="sr-only">Buscar ingrediente</span>
+          <input id="ingredientSearch" type="search" placeholder="Buscar por nome: creme, dextrose, morango, leite em pó…" autocomplete="off">
+        </label>
+        <div class="chip-row" id="ingredientCategories" role="group" aria-label="Filtrar ingredientes por categoria"></div>
+        <div class="library-meta" id="librarySummary"></div>
+        <div class="library-grid" id="ingredientList" role="list"></div>
+      </div>
+      <footer class="modal-foot">
+        <button type="button" class="btn btn-text" id="btnNewCustom"><span aria-hidden="true">＋</span> Criar ingrediente personalizado</button>
+        <button type="button" class="btn btn-primary" id="ingredientModalDone" data-close="ingredientModal">Concluir</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal: ingrediente personalizado -->
+  <div class="modal-overlay modal-top" id="customModal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+      <header class="modal-head">
+        <div><span class="kicker" id="customModalKicker">Novo ingrediente</span><h2 id="customModalTitle">Criar ingrediente personalizado</h2></div>
+        <button type="button" class="icon-btn" data-close="customModal" aria-label="Fechar">×</button>
+      </header>
+      <form id="customForm" novalidate>
+        <div class="modal-body">
+          <p class="edit-hint" id="customEditHint" hidden></p>
+          <div class="form-row two">
+            <label class="field"><span>Nome do ingrediente *</span><input id="customName" type="text" maxlength="70" placeholder="Ex.: Pasta de avelã da marca X" autocomplete="off" required></label>
+            <label class="field"><span>Categoria</span><select id="customCategory"></select></label>
+          </div>
+          <fieldset class="macro-fieldset">
+            <legend>Composição por 100 g do produto <small>(use o rótulo ou uma tabela confiável)</small></legend>
+            <div class="macro-inputs">
+              <label class="field"><span>Açúcares (g)</span><input id="customSugar" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0" value="0"></label>
+              <label class="field"><span>Carboidratos sem açúcar (g)</span><input id="customCarbs" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0" value="0"></label>
+              <label class="field"><span>Gordura total (g)</span><input id="customFat" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0" value="0"></label>
+              <label class="field"><span>Proteína (g)</span><input id="customProtein" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0" value="0"></label>
+              <label class="field"><span>Outros sólidos (g)</span><input id="customOther" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0" value="0"></label>
+            </div>
+            <div class="calculated-water">Água calculada: <strong id="customWater">100,0 g</strong> <span>— o restante até 100 g.</span><span class="calculated-energy">Energia estimada: <strong id="customKcal">0,0 kcal/100 g</strong></span></div>
+          </fieldset>
+          <label class="field"><span>Perfil dos açúcares para estimar PAC e POD</span><select id="customProfile"></select></label>
+          <div class="profile-result" id="customProfileResult">PAC estimado: <strong>0</strong> · POD estimado: <strong>100</strong></div>
+          <p class="form-hint">Os macronutrientes são obrigatórios apenas em soma coerente (até 100 g por 100 g). “Outros sólidos” inclui fibras, estabilizantes, minerais e sal. Todos os ingredientes da biblioteca podem ser editados pelo botão Editar.</p>
+          <p class="form-error" id="customError" role="alert" hidden></p>
+        </div>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-text btn-reset" id="btnResetCustom" hidden>Restaurar original</button>
+          <div class="modal-foot-actions">
+            <button type="button" class="btn btn-text" data-close="customModal">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btnSaveCustom">Salvar ingrediente</button>
+          </div>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: salvar receita -->
+  <div class="modal-overlay modal-top" id="saveModal" hidden>
+    <div class="modal-panel modal-small" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+      <header class="modal-head">
+        <div><span class="kicker">Minhas receitas</span><h2 id="saveModalTitle">Salvar receita</h2></div>
+        <button type="button" class="icon-btn" data-close="saveModal" aria-label="Fechar">×</button>
+      </header>
+      <form id="saveForm" novalidate>
+        <div class="modal-body">
+          <div class="save-summary" id="saveSummary"></div>
+          <label class="field"><span>Nome da receita *</span><input id="saveName" type="text" maxlength="80" required autocomplete="off"></label>
+          <label class="field"><span>Anotações <small>(opcional)</small></span><textarea id="saveNotes" rows="3" maxlength="500" placeholder="Ex.: versão mais macia para a vitrine; usar morango maduro…"></textarea></label>
+          <p class="form-error" id="saveError" role="alert" hidden></p>
+        </div>
+        <footer class="modal-foot modal-foot-stack">
+          <button type="submit" class="btn btn-primary" id="btnSaveSubmit">Salvar receita</button>
+          <button type="button" class="btn btn-outline" id="btnSaveAsNew" hidden>Salvar como nova receita</button>
+          <button type="button" class="btn btn-text" data-close="saveModal">Cancelar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: escalar receita -->
+  <div class="modal-overlay modal-top" id="scaleModal" hidden>
+    <div class="modal-panel modal-small" role="dialog" aria-modal="true" aria-labelledby="scaleModalTitle">
+      <header class="modal-head">
+        <div><span class="kicker">Rendimento</span><h2 id="scaleModalTitle">Escalar receita</h2></div>
+        <button type="button" class="icon-btn" data-close="scaleModal" aria-label="Fechar">×</button>
+      </header>
+      <form id="scaleForm" novalidate>
+        <div class="modal-body">
+          <p class="scale-description" id="scaleDescription"></p>
+          <label class="field"><span>Desejo obter (gramas)</span><input id="scaleGrams" type="number" min="1" step="1" inputmode="numeric" required></label>
+          <p class="form-hint">Todos os ingredientes são multiplicados pelo mesmo fator, preservando as proporções. A partir de <strong>500 g</strong>, cada massa é arredondada para <strong>gramas inteiras</strong>; em lotes menores, para uma casa decimal. O ajuste de arredondamento garante que a soma feche exatamente no rendimento informado.</p>
+        </div>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-text" data-close="scaleModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Aplicar escala</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: confirmação própria do app -->
+  <div class="modal-overlay modal-top modal-confirm" id="confirmModal" hidden>
+    <div class="modal-panel modal-small confirm-panel" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+      <div class="confirm-body">
+        <div class="confirm-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/></svg>
+        </div>
+        <h2 id="confirmTitle">Tem certeza?</h2>
+        <p id="confirmMessage"></p>
+      </div>
+      <footer class="modal-foot confirm-foot">
+        <button type="button" class="btn btn-outline" id="confirmCancel">Cancelar</button>
+        <button type="button" class="btn btn-confirm-danger" id="confirmOk">Excluir</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
