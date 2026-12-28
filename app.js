@@ -322,7 +322,7 @@
     mount.innerHTML = `<div class="calc-page" data-mode="${mode}">
       <section class="calc-hero">
         <div class="calc-hero-copy">
-        <span class="eyebrow light">Calculadora de Receitas para  gelatos e sorbetos artesanais</span>
+        <span class="eyebrow light">Fábrica de gelato e sorbet artesanal</span>
           <h1>${sorbet ? 'Sorbet vibrante, textura na medida.' : 'Encontre o equilíbrio do seu gelato.'}</h1>
           <p>${sorbet ? 'Fruta, água, açúcares e fibras em proporções que congelam bem. Ajuste os ingredientes e acompanhe açúcares, sólidos, água, energia, PAC e POD em tempo real.' : 'Monte a receita em gramas e acompanhe gordura, açúcares, sólidos, proteína, água, energia, PAC e POD. As metas mudam de cor conforme você ajusta a fórmula.'}</p>
         </div>
