@@ -21,7 +21,7 @@
     <div class="header-inner">
       <a class="brand" href="#gelato" data-go-tab="gelato" aria-label="Seu Gelato — ir para a calculadora de gelato">
         <span class="brand-mark" aria-hidden="true">
-          <img src="icons/icon-192.png" width="43" height="43" alt="">
+          <img src="icons/icon-192.png" width="52" height="52" alt="">
         </span>
         <span class="brand-copy">
           <strong>Seu Gelato</strong>
@@ -607,6 +607,27 @@
           <button type="submit" class="btn btn-primary">Aplicar escala</button>
         </footer>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal: ficha de receita para imprimir / salvar em PDF -->
+  <div class="modal-overlay modal-top print-overlay" id="printModal" hidden>
+    <div class="modal-panel print-panel" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+      <header class="modal-head print-modal-head">
+        <div><span class="kicker">Ficha de receita</span><h2 id="printModalTitle">Pronta para imprimir</h2></div>
+        <button type="button" class="icon-btn" data-close="printModal" aria-label="Fechar pré-visualização">×</button>
+      </header>
+      <div class="modal-body print-modal-body">
+        <p class="print-help">Confira a prévia. Na próxima janela, escolha <strong>Salvar como PDF</strong> ou selecione uma impressora. O espaço de anotações fica em branco para você preencher à mão. Se as cores não aparecerem, ative <strong>Gráficos de fundo</strong> nas opções de impressão.</p>
+        <div class="print-canvas" id="printCanvas"></div>
+      </div>
+      <footer class="modal-foot print-modal-foot">
+        <button type="button" class="btn btn-text" data-close="printModal">Fechar</button>
+        <button type="button" class="btn btn-primary" id="btnDoPrint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3"/><path d="M7 14h10v7H7ZM17 12h.01"/></svg>
+          <span>Imprimir / salvar em PDF</span>
+        </button>
+      </footer>
     </div>
   </div>
 

@@ -191,7 +191,7 @@
   }
   function cssEscape(value) { return (window.CSS && CSS.escape) ? CSS.escape(value) : String(value).replace(/["\\]/g, '\\$&'); }
   function closeTopModal() {
-    const order = ['confirmModal', 'customModal', 'saveModal', 'scaleModal', 'ingredientModal'];
+    const order = ['confirmModal', 'customModal', 'saveModal', 'scaleModal', 'ingredientModal', 'printModal'];
     const top = order.find((id) => { const el = document.getElementById(id); return el && !el.hidden; });
     if (top) closeModal(top);
   }
@@ -343,6 +343,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/></svg>
             <span>Excluir</span>
           </button>` : ''}
+          <button class="btn btn-outline btn-print" id="btnPrintRecipe" type="button" title="Abrir a ficha da receita para imprimir ou salvar em PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3"/><path d="M7 14h10v7H7ZM17 12h.01"/></svg>
+            <span>Imprimir / PDF</span>
+          </button>
           <button class="btn btn-primary" id="btnSaveRecipe" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5Z"/><path d="M8 4v6h8V4M8 20v-6h8v6"/></svg>
             <span>${draft.source === 'saved' ? 'Salvar alterações' : 'Salvar receita'}</span>
@@ -510,6 +514,135 @@
   function refreshCalculatorLive(mode) {
     updateEditorTotals(mode);
     updateResults(mode);
+  }
+
+  /* ----------------------- ficha para impressão / PDF ------------------------ */
+  function printSheetHtml(mode, draft, result) {
+    const sorbet = mode === 'sorbet';
+    const typeName = sorbet ? 'Sorbet' : 'Gelato';
+    const p = result.pct;
+    const checks = result.checks;
+    const title = String(draft.name || '').trim() || `Novo ${sorbet ? 'sorbet' : 'gelato'}`;
+    const today = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+    const balanceClass = result.balanced ? 'is-ok' : 'is-adjust';
+    const status = result.balanced
+      ? `Equilibrada · ${result.okCount} de ${result.targetCount} metas`
+      : `Em ajuste · ${result.okCount} de ${result.targetCount} metas`;
+    const rows = result.details.map((d) => `<tr>
+      <td><span class="print-ing-name">${esc(d.name)}</span><span class="print-ing-cat">${esc(d.category || 'Ingrediente')}</span></td>
+      <td class="print-ing-grams">${fmtFlex(d.grams, 2)} <small>g</small></td>
+      <td class="print-ing-pct">${fmt(d.share, 1)}%</td>
+    </tr>`).join('');
+    const gauge = (key, label, desc) => {
+      const check = checks[key];
+      return `<div class="print-gauge">
+        <span class="print-gauge-label">${key.toUpperCase()} <small>${label}</small></span>
+        <strong>${fmt(p[key], 0)}</strong>
+        <em>${desc}${check.range ? ' · meta ' + rangeText(key, check.range) : ''}</em>
+      </div>`;
+    };
+    const macro = (key, label) => {
+      const check = checks[key];
+      const energy = key === 'kcal';
+      return `<div class="print-macro">
+        <dt>${label}<small>${check.range ? 'Meta ' + rangeText(key, check.range) : 'Informativo'}</small></dt>
+        <dd>${fmt(p[key], energy ? 0 : 1)}<small>${energy ? 'kcal/100 g' : '%'}</small></dd>
+      </div>`;
+    };
+    const macros = [
+      macro('sugar', 'Açúcares'), macro('fat', 'Gordura'), macro('solids', 'Sólidos totais'),
+      macro('water', 'Água'), macro('protein', 'Proteína'), macro('kcal', 'Energia')
+    ].join('');
+    const note = String(draft.notes || '').trim().slice(0, 500);
+    const noteBlock = note
+      ? `<div class="print-recipe-note"><span>Notas da receita</span><p>${esc(note)}</p></div>`
+      : '';
+    const noteLines = Array.from({ length: note ? 8 : 10 }, () => '<span></span>').join('');
+    return `<article class="print-sheet" aria-label="Ficha de receita para impressão">
+      <header class="print-masthead">
+        <div class="print-brand">
+          <span class="print-brand-logo"><img src="icons/icon-192.png" alt=""></span>
+          <span class="print-brand-text"><strong>Seu Gelato</strong><span>Caderno de receitas</span></span>
+        </div>
+        <div class="print-meta"><span>Ficha de produção</span><strong>${esc(today)}</strong></div>
+      </header>
+
+      <header class="print-title">
+        <div class="print-title-main">
+          <span class="print-kicker">${typeName} artesanal</span>
+          <h1>${esc(title)}</h1>
+          <div class="print-title-tags">
+            <span class="print-type">${typeName}</span>
+            <span class="print-balance ${balanceClass}">${esc(status)}</span>
+          </div>
+        </div>
+        <div class="print-mass">
+          <span>Massa total</span>
+          <strong>${fmtFlex(result.total, 2)}<small>g</small></strong>
+          <em>${result.details.length} ingrediente${result.details.length === 1 ? '' : 's'}</em>
+        </div>
+      </header>
+
+      <div class="print-columns">
+        <section class="print-ingredients">
+          <div class="print-section-head"><span class="print-section-no">01</span><h2>Ingredientes</h2></div>
+          <table class="print-ing-table">
+            <thead><tr><th>Ingrediente</th><th>Massa</th><th>% da mistura</th></tr></thead>
+            <tbody>${rows}</tbody>
+            <tfoot><tr><td>Massa total</td><td>${fmtFlex(result.total, 2)} <small>g</small></td><td>100%</td></tr></tfoot>
+          </table>
+        </section>
+        <section class="print-analysis">
+          <div class="print-section-head"><span class="print-section-no">02</span><h2>Leitura da mistura</h2></div>
+          <div class="print-gauges">
+            ${gauge('pac', 'textura', 'Poder anticongelante')}
+            ${gauge('pod', 'sabor', 'Poder edulcorante')}
+          </div>
+          <dl class="print-macros">${macros}</dl>
+        </section>
+      </div>
+
+      <section class="print-notes">
+        <div class="print-notes-head">
+          <div class="print-section-head"><span class="print-section-no">03</span><h2>Anotações de produção</h2></div>
+          <p>Data, textura, sabor e o que ajustar na próxima receita.</p>
+        </div>
+        ${noteBlock}
+        <div class="print-note-meta">
+          <div><span>Data da produção</span><i></i></div>
+          <div><span>Temperatura de serviço</span><i></i></div>
+        </div>
+        <div class="print-note-prompt">Anotações da prova</div>
+        <div class="print-note-lines" aria-hidden="true">${noteLines}</div>
+      </section>
+
+      <footer class="print-foot">
+        <span><strong>Seu Gelato</strong> · Ficha de produção</span>
+        <span>A receita é o ponto de partida. A prova é o que aperfeiçoa.</span>
+      </footer>
+    </article>`;
+  }
+
+  function openPrintPreview() {
+    const mode = currentMode();
+    const draft = state.drafts[mode];
+    const result = Logic.calculate(mode, draft.rows, state.customIngredients);
+    if (result.empty) {
+      toast('Adicione ao menos um ingrediente antes de imprimir.', 'info');
+      return;
+    }
+    $('#printCanvas').innerHTML = printSheetHtml(mode, draft, result);
+    openModal('printModal');
+    setTimeout(() => $('#btnDoPrint').focus(), 80);
+  }
+
+  function printRecipeSheet() {
+    const draft = state.drafts[currentMode()];
+    const originalTitle = document.title;
+    const safeName = String(draft.name || '').trim().replace(/[\\/:*?"<>|]+/g, '').slice(0, 60);
+    document.title = `Seu Gelato - ${safeName || 'Receita'}`;
+    window.addEventListener('afterprint', () => { document.title = originalTitle; }, { once: true });
+    window.print();
   }
 
   /* -------------------------- biblioteca: modal e ações ---------------------- */
@@ -1099,6 +1232,7 @@
       }
       if (e.target.closest('#btnSaveRecipe')) { openSaveModal(false); return; }
       if (e.target.closest('#btnScaleQuick')) { openScaleModal(); return; }
+      if (e.target.closest('#btnPrintRecipe')) { openPrintPreview(); return; }
     });
     $('#calculatorMount').addEventListener('input', (e) => {
       const mode = currentMode();
@@ -1163,6 +1297,7 @@
       else addIngredient(add.dataset.addId);
     });
     $('#btnNewCustom').addEventListener('click', () => openCustomModal(null));
+    $('#btnDoPrint').addEventListener('click', printRecipeSheet);
     $('#customForm').addEventListener('input', updateCustomPreview);
     $('#customForm').addEventListener('change', updateCustomPreview);
     $('#customForm').addEventListener('submit', submitCustomForm);

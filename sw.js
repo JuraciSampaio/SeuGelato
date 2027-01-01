@@ -1,6 +1,6 @@
 /* Seu Gelato — service worker: rede primeiro, cache como reserva offline.
    A próxima abertura busca a versão publicada; sem internet, usa a última cópia. */
-const CACHE = 'seu-gelato-v9';
+const CACHE = 'seu-gelato-v10';
 const ASSETS = [
   './',
   './index.html',
