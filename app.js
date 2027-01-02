@@ -5,7 +5,7 @@
   const DATA = window.GELATO_DATA;
   const Logic = window.GelatoLogic;
   const STORAGE_KEY = 'gelatoLab.state.v1';
-  const TABS = ['gelato', 'sorbet', 'receitas', 'explicacao', 'dicas'];
+  const TABS = ['inicio', 'gelato', 'sorbet', 'receitas', 'explicacao', 'dicas'];
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -70,7 +70,7 @@
       recipes: [],
       hiddenModels: [],
       drafts: { gelato: draftFromModel('gelato'), sorbet: draftFromModel('sorbet') },
-      activeTab: 'gelato'
+      activeTab: 'inicio'
     };
   }
   function loadState() {
@@ -222,6 +222,7 @@
   function setTab(tab, opts = {}) {
     if (!TABS.includes(tab)) return;
     view.tab = tab;
+    $('#panel-inicio').hidden = tab !== 'inicio';
     $('#panel-calc').hidden = !(tab === 'gelato' || tab === 'sorbet');
     $('#panel-receitas').hidden = tab !== 'receitas';
     $('#panel-explicacao').hidden = tab !== 'explicacao';
@@ -1400,7 +1401,9 @@
     attachManifest();
     registerServiceWorker();
     const fromHash = location.hash.replace('#', '');
-    let initial = TABS.includes(fromHash) ? fromHash : (TABS.includes(state.activeTab) ? state.activeTab : 'gelato');
+    // A abertura normal do app é sempre a página editorial inicial.
+    // Um hash explícito (#gelato, #receitas etc.) continua abrindo a seção pedida.
+    let initial = TABS.includes(fromHash) ? fromHash : 'inicio';
     setTab(initial, { updateHash: false, scroll: false });
     setAutosave('saved');
   }
