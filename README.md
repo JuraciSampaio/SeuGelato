@@ -16,6 +16,7 @@ Se no futuro o projeto precisar de **conta em vários aparelhos, sincronização
 
 ## Funcionalidades
 
+- **Aba Início**: a porta de entrada do app é uma leitura editorial curta — “Uma breve história do sorvete (gelato, sorbet…)” — com o que é o gelato, a diferença entre gelato e sorbet/sherbet, uma linha do tempo da Antiguidade ao gelato artesanal atual, um quadro que separa mitos das evidências e as fontes citadas. A abertura normal do app é sempre esta página; as receitas ficam na aba **Receitas**, acessível pelo menu ou pelo botão **Ir para Receitas**.
 - **Aba Gelato**: fórmulas em gramas com cálculo imediato de açúcares, carboidratos sem açúcar, gordura, proteína, outros sólidos, sólidos totais, água, **energia (kcal/100 g)**, PAC e POD. Cada linha pode ser editada digitando outro valor em gramas ou pelo botão **⇄ Trocar**: escolha outro ingrediente da biblioteca e os gramas daquela linha são mantidos, com recálculo imediato. A troca abre a biblioteca filtrada na mesma categoria do ingrediente atual (ex.: Lácteos), com opção **Todos** e busca; o ingrediente atual fica marcado como “Ingrediente atual” e outro que já esteja na receita fica indisponível. **Trocar** altera a receita; **Editar** na biblioteca altera os valores nutricionais do ingrediente em si.
 - **Aba Sorbet**: calculadora separada, com biblioteca de frutas, metas e receitas próprias de sorbet.
 - **Aba Receitas**: **16 modelos equilibrados** — 11 de gelato e 5 de sorbet —, todos dentro das faixas de açúcares, gordura, sólidos e PAC/POD aplicáveis. A coleção foi depurada: há uma única versão por sabor, com nomes diretos como **Morango**, **Gelato de coco** e **Gelato de pistache**. Os modelos de sorbet já usam as formulações ajustadas. Você pode abrir, duplicar, excluir ou restaurar modelos e salvar suas próprias versões.
@@ -52,10 +53,10 @@ No celular: Chrome (Android), menu ⋮ → **Instalar aplicativo**; Safari (iPho
 ### Atualizações e modo offline
 
 - O service worker usa **rede primeiro**: ao abrir ou recarregar normalmente o site com internet, os arquivos publicados são buscados direto da rede e o cache é atualizado com eles. Não é necessário `Ctrl+F5`.
-- Sem internet, o app usa a última cópia guardada no cache e continua funcionando. O cache tem o nome `seu-gelato-v10`.
+- Sem internet, o app usa a última cópia guardada no cache e continua funcionando. O cache tem o nome `seu-gelato-v12`.
 - Ao voltar para o app, ao recuperar a conexão e a cada 30 minutos, a página procura uma atualização do service worker. Quando há uma nova versão, ela assume o controle e a tela recarrega sozinha uma vez. A primeira instalação não recarrega.
 - A transição da estratégia antiga (`cache primeiro`) para esta pode causar **uma última recarga automática** na primeira abertura após a publicação.
-- Ao publicar uma alteração, aumente o número em `const CACHE = 'seu-gelato-v10'` (por exemplo, `v11`, `v12`) para que o navegador detecte um service worker novo. O código só apaga caches que começam com `seu-gelato-`.
+- Ao publicar uma alteração, aumente o número em `const CACHE = 'seu-gelato-v12'` (por exemplo, `v13`, `v14`) para que o navegador detecte um service worker novo. O código só apaga caches que começam com `seu-gelato-`.
 
 ## Dados e backup
 
@@ -132,8 +133,8 @@ gelato-studio/
 ## Qualidade e testes
 
 - `data.js`/`logic.js` não dependem do DOM e são testáveis em Node.
-- Todos os **16 modelos** estão dentro das metas do seu tipo e os cálculos de composição e energia estão conferidos numericamente. A validação reúne **110 verificações unitárias** (equilíbrio, nomes únicos, Pistache ajustado, ausência de referências antigas, açúcar invertido e arredondamento), **66 verificações E2E de conteúdo no Chrome**, **45 verificações E2E dos ícones**, **30 verificações E2E de abertura direta via file:// e do PWA em HTTP** e **67 verificações E2E da ficha de receita/PDF** (conteúdo, gelato, sorbet, notas, mídia A4 e celular). Os **16 modelos** foram impressos em PDF como teste e todos cabem em uma única página A4.
-- Testes E2E em Chrome cobrem: navegação das cinco abas, calculadora ao vivo, troca de ingredientes (creme 15% → 20% → fresco 35%), exclusão e restauração de receitas/modelos, ingredientes personalizados, energia, escala arredondada, backup/importação, PWA, layout móvel, conteúdo da aba Dicas, migração de estados antigos, assinatura editorial atual, dica do açúcar e maturação, dica de gomas/neutro, tabela detalhada com cabeçalhos completos e rolagem horizontal no celular e ficha de impressão/PDF com anotações.
+- Todos os **16 modelos** estão dentro das metas do seu tipo e os cálculos de composição e energia estão conferidos numericamente. A validação reúne **110 verificações unitárias** (equilíbrio, nomes únicos, Pistache ajustado, ausência de referências antigas, açúcar invertido e arredondamento), **66 verificações E2E de conteúdo no Chrome**, **45 verificações E2E dos ícones**, **30 verificações E2E de abertura direta via file:// e do PWA em HTTP** e **67 verificações E2E da ficha de receita/PDF** (conteúdo, gelato, sorbet, notas, mídia A4 e celular) e **82 verificações E2E da página inicial histórica** (abertura em Início, título pedido, definição, linha do tempo, quatro fontes, citações, receitas somente na aba Receitas, seis abas, logo do cabeçalho em 52/46 px, ilustração de abertura menor e sem inclinação, e responsividade de 901 a 1440 px e no celular de 360 a 390 px). Os **16 modelos** foram impressos em PDF como teste e todos cabem em uma única página A4. A página inicial tem cerca de 700 palavras incluindo as referências — o texto narrativo propriamente dito é mais curto.
+- Testes E2E em Chrome cobrem: navegação das seis abas, página inicial histórica, calculadora ao vivo, troca de ingredientes (creme 15% → 20% → fresco 35%), exclusão e restauração de receitas/modelos, ingredientes personalizados, energia, escala arredondada, backup/importação, PWA, layout móvel, conteúdo da aba Dicas, migração de estados antigos, assinatura editorial atual, dica do açúcar e maturação, dica de gomas/neutro, tabela detalhada com cabeçalhos completos e rolagem horizontal no celular e ficha de impressão/PDF com anotações.
 - O modo `file://` renderiza, recalcula e restaura rascunhos sem erros. Ao servir por HTTP(S), o app injeta o link do manifest automaticamente, registra o service worker e ativa instalação/offline; em `file://` ambos ficam desligados porque o navegador bloqueia o manifest por CORS.
 - A base de ingredientes é própria do projeto e incorpora referências técnicas públicas citadas na seção seguinte.
 
@@ -142,5 +143,12 @@ gelato-studio/
 - [Modernist Food — Sugar Reference](https://frozen.modernist.food/docs/sugar-reference/): POD/PAC e método de cálculo do PAC.
 - [Free Gelato Balancing — faixas de equilíbrio](https://freegelatobalancing.app/ingredients/data/balancing-ranges) e [artigo sobre PAC](https://freegelatobalancing.app/blog/pac).
 - [Les Vergers Boiron — Help & Glossary](https://les-vergers-boiron.com/en_gb/balancing-sorbets-and-ice-creams/help-glossary/).
+
+### Obras citadas no histórico
+
+- LIDDELL, Caroline; WEIR, Robin. *Frozen Desserts: The Definitive Guide to Making Ice Creams, Ices, Sorbets, Gelati, and Other Frozen Delights*. Nova York: St. Martin’s Griffin, 1996 (texto original de 1995). Capítulo 1, pp. 10–23.
+- WEIR, Caroline; WEIR, Robin. *Ice Creams, Sorbets and Gelati: The Definitive Guide*. Londres: Grub Street, 2010; reimpressão de 2012. Capítulos 1–2 e 4.
+- LEBOVITZ, David. *The Perfect Scoop: 200 Recipes for Ice Creams, Sorbets, Gelatos, Granitas, and Sweet Accompaniments*. Edição revista e atualizada. Berkeley: Ten Speed Press, 2018.
+- LEBOVITZ, David. *Recipes from The Perfect Scoop*. Extrato em PDF fornecido, 10 pp., receitas das pp. 116 e 179.
 
 Seu Gelato é uma calculadora e um caderno de receitas: use as faixas como bússola, prove sempre e guarde as suas melhores versões.

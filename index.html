@@ -19,7 +19,7 @@
 
   <header class="app-header">
     <div class="header-inner">
-      <a class="brand" href="#gelato" data-go-tab="gelato" aria-label="Seu Gelato — ir para a calculadora de gelato">
+      <a class="brand" href="#inicio" data-go-tab="inicio" aria-label="Seu Gelato — ir para a página inicial">
         <span class="brand-mark" aria-hidden="true">
           <img src="icons/icon-192.png" width="52" height="52" alt="">
         </span>
@@ -30,7 +30,11 @@
       </a>
 
       <nav class="main-nav" aria-label="Seções do aplicativo">
-        <button type="button" class="nav-tab is-active" role="tab" id="tab-gelato" data-tab="gelato" aria-selected="true">
+        <button type="button" class="nav-tab is-active" role="tab" id="tab-inicio" data-tab="inicio" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7"/><path d="M5.5 9.5V20h13V9.5M9.5 20v-5h5v5"/></svg>
+          <span>Início</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-gelato" data-tab="gelato" aria-selected="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11a4.5 4.5 0 0 1 3-6 4.4 4.4 0 0 1 7 1 4 4 0 0 1 2 7H8.5A4 4 0 0 1 7 11Z"/><path d="m8 14 4 7 4-7"/><path d="m9.5 16 2 1m4-3-3 5"/></svg>
           <span>Gelato</span>
         </button>
@@ -59,6 +63,117 @@
   </header>
 
   <main id="conteudo" class="main-shell">
+    <section id="panel-inicio" class="tab-panel home-panel" role="tabpanel" aria-labelledby="tab-inicio">
+      <div class="home-wrap">
+        <header class="home-hero">
+          <div class="home-hero-copy">
+            <span class="eyebrow light">História &amp; sabor</span>
+            <h1>Uma breve história do sorvete <span class="home-title-detail">(do gelo ao gelato)</span></h1>
+            <p>Antes de ser medido em gramas, o gelato nasceu do encontro entre o gelo, o açúcar e a curiosidade humana. Uma leitura curta sobre sua origem — e sobre o que o torna macio.</p>
+          </div>
+          <figure class="home-hero-art" aria-hidden="true">
+            <span class="home-art-halo"></span>
+            <img src="icons/icon-512.png" alt="">
+          </figure>
+        </header>
+
+        <article class="home-story">
+          <section class="home-definition" aria-labelledby="homeDefinitionTitle">
+            <span class="kicker">O que é o gelato?</span>
+            <h2 id="homeDefinitionTitle">Uma sobremesa gelada, feita de equilíbrio.</h2>
+            <p class="home-lead">Gelato é a sobremesa gelada italiana feita com leite, açúcares, gorduras e outros sólidos. Batida enquanto congela, a mistura incorpora ar e ganha textura macia. O nome vem do italiano <em>gelato</em>, “congelado”; em 1688, um dicionário inglês-italiano já o definia como “frio, coalhado, gelatinoso”.<sup class="home-cite"><a href="#fonte-2" aria-label="Fonte 2">2</a></sup></p>
+            <p>A receita histórica usava leite e ovos, sem creme. No século XIX, o amido de milho passou a substituir parte dos ovos em regiões como a Sicília. Hoje não há definição legal única: gelato tornou-se um termo amplo.<sup class="home-cite"><a href="#fonte-1" aria-label="Fonte 1">1</a><a href="#fonte-2" aria-label="Fonte 2">2</a></sup></p>
+            <div class="home-family">
+              <div class="home-family-item">
+                <span class="home-family-label">Gelato</span>
+                <p>Base cremosa de leite e açúcares; a textura depende de gordura, sólidos, ar e temperatura de serviço.</p>
+              </div>
+              <div class="home-family-item is-sorbet">
+                <span class="home-family-label">Sorbet e sherbet</span>
+                <p>Na definição corrente, não leva leite nem creme; o sherbet pode incluir leite ou leitelho. As fronteiras variam conforme a tradição.<sup class="home-cite"><a href="#fonte-3" aria-label="Fonte 3">3</a><a href="#fonte-4" aria-label="Fonte 4">4</a></sup></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="home-history" aria-labelledby="homeHistoryTitle">
+            <header class="home-section-head">
+              <span class="kicker">Da Antiguidade à gelateria</span>
+              <h2 id="homeHistoryTitle">Uma linha do tempo para guardar.</h2>
+            </header>
+            <ol class="home-timeline">
+              <li>
+                <div class="home-era"><span>Séculos IV a.C.</span><strong>ao XIII d.C.</strong></div>
+                <div class="home-event">
+                  <h3>Gelo, sal e os primeiros experimentos</h3>
+                  <p>A técnica de resfriar com sal e gelo é antiga: os Weir citam um poema indiano do século IV, produtos lácteos gelados na China das dinastias Tang e Song e descrições árabes de gelo artificial. Eram preparos raros, distintos do gelato moderno.<sup class="home-cite"><a href="#fonte-1" aria-label="Fonte 1">1</a><a href="#fonte-2" aria-label="Fonte 2">2</a></sup></p>
+                </div>
+              </li>
+              <li>
+                <div class="home-era"><span>Década de 1660</span><strong>Europa</strong></div>
+                <div class="home-event">
+                  <h3>As águas geladas chegam à mesa</h3>
+                  <p>Na década de 1660, águas geladas aromatizadas aparecem em Paris, Nápoles, Florença e Espanha. A primeira receita francesa impressa de um gelo de água é de 1674. Eram luxo de reis e aristocratas.<sup class="home-cite"><a href="#fonte-1" aria-label="Fonte 1">1</a><a href="#fonte-2" aria-label="Fonte 2">2</a></sup></p>
+                </div>
+              </li>
+              <li>
+                <div class="home-era"><span>1688–1710</span><strong>Nápoles e Roma</strong></div>
+                <div class="home-event">
+                  <h3>A palavra “gelato” ganha sentido</h3>
+                  <p>Em 1688, um dicionário inglês-italiano define <em>gelato</em> como “congelado, coalhado”. Em 1710, uma crônica romana fala em “sorbetti di gelati”. Antes, <em>sorbetto</em> era o termo geral para gelos de água ou leite com açúcar.<sup class="home-cite"><a href="#fonte-2" aria-label="Fonte 2">2</a></sup></p>
+                </div>
+              </li>
+              <li>
+                <div class="home-era"><span>Séculos XIX</span><strong>e XX</strong></div>
+                <div class="home-event">
+                  <h3>Receitas regionais e o ofício que atravessa fronteiras</h3>
+                  <p>Nápoles consolidou leite e ovos; na Sicília, o amido de milho substituiu parte dos ovos. No norte, leite, ovos e creme conviveram com a influência francesa. Imigrantes italianos levaram o ofício a outros países nos séculos XIX e XX.<sup class="home-cite"><a href="#fonte-1" aria-label="Fonte 1">1</a><a href="#fonte-2" aria-label="Fonte 2">2</a></sup></p>
+                </div>
+              </li>
+              <li>
+                <div class="home-era"><span>Hoje</span><strong>no mundo</strong></div>
+                <div class="home-event">
+                  <h3>Uma família de sobremesas geladas</h3>
+                  <p>O gelato se espalhou pelo mundo e convive com o sorbet e o sherbet. Hoje, cada receita busca seu ponto: textura macia, sabores nítidos e o equilíbrio entre água, açúcares e gordura.<sup class="home-cite"><a href="#fonte-2" aria-label="Fonte 2">2</a><a href="#fonte-3" aria-label="Fonte 3">3</a><a href="#fonte-4" aria-label="Fonte 4">4</a></sup></p>
+                </div>
+              </li>
+            </ol>
+            <aside class="home-myth">
+              <span class="home-myth-mark" aria-hidden="true">?</span>
+              <div>
+                <strong>História não é lenda</strong>
+                <p>Não há evidência de que Catarina de Médici tenha levado sorvete à França em 1533, nem de que Bernardo Buontalenti o tenha inventado. Os gelos aromáticos chegam no século XVII; a origem do nome é uma hipótese.<sup class="home-cite"><a href="#fonte-2" aria-label="Fonte 2">2</a></sup></p>
+              </div>
+            </aside>
+          </section>
+
+          <section class="home-next" aria-labelledby="homeNextTitle">
+            <div>
+              <span class="kicker">Da história à sua bancada</span>
+              <h2 id="homeNextTitle">Agora, a receita é sua.</h2>
+              <p>A história explica o sabor; a prática aperfeiçoa a textura. Modelos e receitas salvas ficam na aba Receitas. Nesta abertura, fiquemos com o essencial: de onde veio o gelato e o que o torna especial.</p>
+            </div>
+            <div class="home-next-actions">
+              <button class="btn btn-primary home-cta-main" type="button" data-tab="receitas">Ir para Receitas <span aria-hidden="true">→</span></button>
+              <button class="btn btn-outline" type="button" data-tab="gelato">Abrir calculadora de gelato</button>
+              <button class="btn btn-outline" type="button" data-tab="sorbet">Calculadora de sorbet</button>
+            </div>
+          </section>
+
+          <footer class="home-sources" aria-labelledby="homeSourcesTitle">
+            <span class="kicker">Para continuar a leitura</span>
+            <h2 id="homeSourcesTitle">Fontes consultadas</h2>
+            <ol class="home-source-list">
+              <li id="fonte-1"><strong>LIDDELL, Caroline; WEIR, Robin.</strong> <cite>Frozen Desserts: The Definitive Guide to Making Ice Creams, Ices, Sorbets, Gelati, and Other Frozen Delights</cite>. Nova York: St. Martin’s Griffin, 1996 (texto original de 1995). Capítulo 1, “The Origins and History of Ice Cream”, pp. 10–23.</li>
+              <li id="fonte-2"><strong>WEIR, Caroline; WEIR, Robin.</strong> <cite>Ice Creams, Sorbets and Gelati: The Definitive Guide</cite>. Londres: Grub Street, 2010; reimpressão de 2012. Capítulos 1–2 (“The Myths” e “Origins &amp; History”) e 4 (“What are Ices &amp; What is Gelato?”).</li>
+              <li id="fonte-3"><strong>LEBOVITZ, David.</strong> <cite>The Perfect Scoop: 200 Recipes for Ice Creams, Sorbets, Gelatos, Granitas, and Sweet Accompaniments</cite>. Edição revista e atualizada. Berkeley: Ten Speed Press, 2018. Introdução e capítulo 3, “Sorbets and Sherbets”.</li>
+              <li id="fonte-4"><strong>LEBOVITZ, David.</strong> <cite>Recipes from The Perfect Scoop</cite>. Extrato em PDF fornecido, 10 pp., receitas das pp. 116 e 179 — incluindo a comparação entre <em>Lemon Sorbet</em> e <em>Lemon Sherbet</em>.</li>
+            </ol>
+            <p class="home-source-note">Texto editorial do Seu Gelato, escrito a partir das obras acima. As duas cópias de <em>The Perfect Scoop</em> — o extrato em PDF e o arquivo completo em MOBI — foram consultadas em conjunto; a edição indicada é a completa, revista em 2018.</p>
+          </footer>
+        </article>
+      </div>
+    </section>
+
     <section id="panel-calc" class="tab-panel" role="tabpanel" aria-label="Calculadora de formulação">
       <div id="calculatorMount"></div>
     </section>
